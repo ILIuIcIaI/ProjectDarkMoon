@@ -1,0 +1,39 @@
+# Game data and console keys must never enter this repository.
+*.3ds
+*.3DS
+*.cci
+*.cxi
+*.cia
+*.app
+*.bin
+*.key
+aes_keys.txt
+seeddb.bin
+# Key files named after their key slot (for example slot0x2CKeyX.txt).
+*0x2[cC]*
+*0X2[cC]*
+
+# Local tooling and build output (anchored: src/core/build holds source code). Programs and DLLs never belong
+# here either: a build that ran the recompiler holds the game's code, and so does every game module.
+/_toolchain/
+/build/
+/build-*/
+*.exe
+*.dll
+*.o
+*.obj
+*.zip
+.claude/
+*.jsonl
+.env
+.env.*
+
+# Anything produced by running the program (also the folders of other game versions).
+userdata/
+userdata-*/
+captures/
+*.log
+*.cso
+*.sav
+*.wav
+/_release/

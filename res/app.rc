@@ -1,0 +1,42 @@
+// (llvm-windres runs the C preprocessor first; winver.h has the VS_, VOS_ and VFT_ names used below.)
+#include <winver.h>
+
+1 24 "app.manifest"
+1 ICON "projectdarkmoon.ico"
+
+// The version Explorer shows on the Details tab of the program's properties. It is also in the About window
+// (src/shell/tools.cpp, which tools/package.ps1 names the release after), in app.manifest, in the opening of
+// docs/STATUS.md and in the archive name in README.md, THIRD-PARTY-NOTICES.txt and the compiler message in
+// src/core/build/builder.cpp: change them together (tools/package.ps1 checks them all).
+#define GM_VERSION 1,0,0,0
+#define GM_VERSION_TEXT "1.0.0"
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION GM_VERSION
+PRODUCTVERSION GM_VERSION
+FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
+FILEFLAGS 0
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+FILESUBTYPE VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        // US English, Unicode: Windows finds this block through the same pair in Translation below, so they must match.
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName", "Project Dark Moon contributors"
+            VALUE "FileDescription", "Project Dark Moon"
+            VALUE "FileVersion", GM_VERSION_TEXT
+            VALUE "InternalName", "ProjectDarkMoon"
+            VALUE "LegalCopyright", "Copyright (c) 2026 Project Dark Moon contributors. MIT License."
+            VALUE "OriginalFilename", "ProjectDarkMoon.exe"
+            VALUE "ProductName", "Project Dark Moon"
+            VALUE "ProductVersion", GM_VERSION_TEXT
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END
